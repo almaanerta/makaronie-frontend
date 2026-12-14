@@ -1,12 +1,11 @@
-
-* {
+*{
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     scroll-behavior: smooth;
 }
 
-body {
+body{
     font-family: Arial, sans-serif;
     background-color: #fff9f3;
     color: #43291f;
@@ -14,7 +13,8 @@ body {
 }
 
 /* Header */
-header {
+
+header{
     width: 100%;
     padding: 18px 8%;
     display: flex;
@@ -27,30 +27,30 @@ header {
     box-shadow: 0 3px 15px rgba(80, 45, 25, 0.06);
 }
 
-.logo {
+.logo{
     font-size: 29px;
     font-weight: bold;
     color: #d64e25;
 }
 
-nav {
+nav{
     display: flex;
     align-items: center;
     gap: 30px;
 }
 
-nav a {
+nav a{
     text-decoration: none;
     color: #43291f;
     font-size: 16px;
     font-weight: bold;
 }
 
-nav a:hover {
+nav a:hover{
     color: #d64e25;
 }
 
-nav .nav-cart {
+nav .nav-cart{
     background-color: #ffead9;
     padding: 12px 20px;
     border-radius: 30px;
@@ -58,7 +58,8 @@ nav .nav-cart {
 }
 
 /* Bagian halaman utama */
-.hero {
+
+.hero{
     min-height: 570px;
     padding: 75px 8%;
     display: flex;
@@ -68,12 +69,12 @@ nav .nav-cart {
     background-color: #fce8d8;
 }
 
-.hero-text {
+.hero-text{
     width: 50%;
     max-width: 570px;
 }
 
-.hero-text h1 {
+.hero-text h1{
     font-size: 54px;
     line-height: 1.15;
     font-weight: bold;
@@ -81,18 +82,18 @@ nav .nav-cart {
     color: #43291f;
 }
 
-.hero-text h1 span {
+.hero-text h1 span{
     color: #d64e25;
 }
 
-.hero-text p {
+.hero-text p{
     font-size: 18px;
     color: #43291f;
     margin-bottom: 35px;
     line-height: 1.9;
 }
 
-.hero img {
+.hero img{
     width: 44%;
     height: 380px;
     object-fit: cover;
@@ -100,7 +101,8 @@ nav .nav-cart {
 }
 
 /* Tombol */
-.btn {
+
+.btn{
     display: inline-block;
     padding: 14px 32px;
     background-color: #d64e25;
@@ -113,50 +115,52 @@ nav .nav-cart {
     cursor: pointer;
 }
 
-.btn:hover {
+.btn:hover{
     background-color: #a93c1d;
 }
 
 /* Membuat tombol sejajar */
-.product-actions {
+
+.product-actions{
     display: flex;
     gap: 10px;
     width: 100%;
     margin-top: 5px;
 }
 
-.product-actions .small-btn {
+.product-actions .small-btn{
     width: 60%;
     margin: 0;
 }
 
-.product-actions .detail-btn {
+.product-actions .detail-btn{
     width: 40%;
     margin: 0;
 }
 
 /* Bagian umum */
-.section {
+
+.section{
     padding: 80px 8%;
 }
 
-.section h2 {
+.section h2{
     text-align: center;
     font-size: 32px;
     color: #43291f;
     margin-bottom: 10px;
 }
 
-.subtitle {
+.subtitle{
     text-align: center;
     color: #96796c;
     font-size: 15px;
     margin-bottom: 45px;
 }
 
-
 /* Daftar menu */
-.products {
+
+.products{
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 30px;
@@ -164,7 +168,8 @@ nav .nav-cart {
 }
 
 /* Kartu produk */
-.product-card {
+
+.product-card{
     background-color: white;
     border-radius: 22px;
     overflow: hidden;
@@ -179,13 +184,14 @@ nav .nav-cart {
                 box-shadow 0.3s ease;
 }
 
-.product-card:hover {
+.product-card:hover{
     transform: translateY(-5px);
     box-shadow: 0 12px 28px rgba(80, 45, 25, 0.12);
 }
 
 /* Gambar produk */
-.product-card img {
+
+.product-card img{
     width: 100%;
     height: auto;
     display: block;
@@ -198,7 +204,8 @@ nav .nav-cart {
 }
 
 /* Informasi produk */
-.product-info {
+
+.product-info{
     padding: 24px 26px 28px;
 
     display: flex;
@@ -207,14 +214,16 @@ nav .nav-cart {
 }
 
 /* Nama produk */
-.product-info h3 {
+
+.product-info h3{
     font-size: 22px;
     color: #43291f;
     margin-bottom: 14px;
 }
 
 /* Deskripsi produk */
-.product-info p {
+
+.product-info p{
     font-size: 16px;
     color: #927d73;
     line-height: 1.7;
@@ -224,7 +233,8 @@ nav .nav-cart {
 }
 
 /* Harga */
-.price {
+
+.price{
     color: #d64e25;
     font-size: 25px;
     font-weight: bold;
@@ -234,8 +244,9 @@ nav .nav-cart {
 }
 
 /* Tombol produk */
+
 .small-btn,
-.detail-btn {
+.detail-btn{
     padding: 13px 10px;
     border-radius: 30px;
     font-size: 14px;
@@ -245,78 +256,47 @@ nav .nav-cart {
     box-sizing: border-box;
 }
 
-.small-btn {
+.small-btn{
     width: 57%;
     border: none;
     background-color: #d64e25;
     color: white;
 }
 
-.small-btn:hover {
+.small-btn:hover{
     background-color: #a93c1d;
 }
 
-.detail-btn {
+.detail-btn{
     width: 40%;
     border: 1px solid #d64e25;
     background-color: white;
     color: #d64e25;
 }
 
-.detail-btn:hover {
+.detail-btn:hover{
     background-color: #fff0e7;
 }
 
-
 /* Susunan tombol produk */
+
 .product-info .small-btn,
-.product-info .detail-btn {
+.product-info .detail-btn{
     min-height: 48px;
     white-space: nowrap;
 }
 
-.product-info {
+.product-info{
     min-width: 0;
 }
 
-.product-card {
+.product-card{
     min-width: 0;
 }
-
-/* Susunan tombol produk */
-.product-info .small-btn,
-.product-info .detail-btn {
-    min-height: 48px;
-    white-space: nowrap;
-}
-
-.product-info {
-    min-width: 0;
-}
-
-.product-card {
-    min-width: 0;
-}
-
-
-/* Susunan tombol produk */
-.product-info .small-btn,
-.product-info .detail-btn {
-    min-height: 48px;
-    white-space: nowrap;
-}
-
-.product-info {
-    min-width: 0;
-}
-
-.product-card {
-    min-width: 0;
-}
-
 
 /* Keranjang belanja */
-#keranjang {
+
+#keranjang{
     margin: 50px auto;
     max-width: 750px;
     background-color: transparent;
@@ -325,18 +305,19 @@ nav .nav-cart {
     box-shadow: none;
 }
 
-#keranjang h2 {
+#keranjang h2{
     font-size: 32px;
     text-align: center;
     margin-bottom: 10px;
 }
 
-#keranjang p {
+#keranjang p{
     color: #96796c;
 }
 
 /* Isi keranjang */
-#cart-items {
+
+#cart-items{
     max-width: 600px;
     margin: 35px auto 20px;
     padding: 30px 20px;
@@ -349,26 +330,27 @@ nav .nav-cart {
     box-shadow: 0 8px 25px rgba(80, 45, 25, 0.07);
 }
 
-#cart-items h3 {
+#cart-items h3{
     font-size: 21px;
     margin-bottom: 8px;
     color: #43291f;
 }
 
-#cart-items p {
+#cart-items p{
     margin: 7px 0;
     color: #80685d;
 }
 
 /* Tombol jumlah */
-#cart-items button {
+
+#cart-items button{
     border: none;
     cursor: pointer;
     font-weight: bold;
     transition: 0.2s ease;
 }
 
-#cart-items button:not(:last-child) {
+#cart-items button:not(:last-child){
     background: #ffead9;
     color: #d64e25;
     border-radius: 50%;
@@ -377,13 +359,14 @@ nav .nav-cart {
     font-size: 19px;
 }
 
-#cart-items button:not(:last-child):hover {
+#cart-items button:not(:last-child):hover{
     background: #d64e25;
     color: white;
 }
 
 /* Tombol hapus */
-#cart-items button:last-child {
+
+#cart-items button:last-child{
     background: #fff0ed;
     color: #d64e25;
     padding: 10px 20px;
@@ -391,13 +374,14 @@ nav .nav-cart {
     font-size: 13px;
 }
 
-#cart-items button:last-child:hover {
+#cart-items button:last-child:hover{
     background: #d64e25;
     color: white;
 }
 
 /* Total harga */
-#total-harga {
+
+#total-harga{
     margin: 25px auto;
     color: #d64e25;
     font-size: 25px;
@@ -408,7 +392,8 @@ nav .nav-cart {
 /* Tombol checkout */
 
 /* TOMBOL CHECKOUT */
-#keranjang .btn {
+
+#keranjang .btn{
     display: block;
     width: 280px;
     max-width: 100%;
@@ -424,15 +409,15 @@ nav .nav-cart {
     transition: all 0.3s ease;
 }
 
-#keranjang .btn:hover {
+#keranjang .btn:hover{
     background: linear-gradient(135deg, #c94320, #a93419);
     transform: translateY(-3px);
     box-shadow: 0 9px 20px rgba(214, 78, 37, 0.3);
 }
 
-
 /* FORM CHECKOUT MAKARONIÉ */
-.checkout-box {
+
+.checkout-box{
     display: none;
     max-width: 650px;
     margin: 40px auto;
@@ -443,19 +428,19 @@ nav .nav-cart {
     box-shadow: 0 10px 30px rgba(80, 45, 25, 0.09);
 }
 
-.checkout-box h2 {
+.checkout-box h2{
     text-align: center;
     margin-bottom: 30px;
     color: #d64e25;
     font-size: 28px;
 }
 
-#form-pesanan {
+#form-pesanan{
     display: flex;
     flex-direction: column;
 }
 
-#form-pesanan label {
+#form-pesanan label{
     font-size: 14px;
     font-weight: bold;
     margin: 15px 0 8px;
@@ -464,7 +449,7 @@ nav .nav-cart {
 
 #form-pesanan input,
 #form-pesanan textarea,
-#form-pesanan select {
+#form-pesanan select{
     width: 100%;
     padding: 15px;
     border: 1px solid #ead8cc;
@@ -478,17 +463,17 @@ nav .nav-cart {
 
 #form-pesanan input:focus,
 #form-pesanan textarea:focus,
-#form-pesanan select:focus {
+#form-pesanan select:focus{
     border-color: #d64e25;
     box-shadow: 0 0 0 3px rgba(214, 78, 37, 0.10);
 }
 
-#form-pesanan textarea {
+#form-pesanan textarea{
     min-height: 120px;
     resize: vertical;
 }
 
-#form-pesanan .btn {
+#form-pesanan .btn{
     margin-top: 25px;
     padding: 15px;
     border-radius: 30px;
@@ -498,31 +483,21 @@ nav .nav-cart {
 }
 
 /* Tampilan HP */
-@media (max-width: 600px) {
-    .checkout-box {
-        padding: 25px 18px;
-        margin: 25px 12px;
-    }
-
-    .checkout-box h2 {
-        font-size: 23px;
-    }
-}
-
 
 /* Tentang kami */
-.about {
+
+.about{
     background-color: #ffeadc;
     text-align: center;
     padding: 85px 15%;
 }
 
-.about h2 {
+.about h2{
     color: #d64e25;
     margin-bottom: 25px;
 }
 
-.about p {
+.about p{
     max-width: 750px;
     margin: auto;
     font-size: 16px;
@@ -531,21 +506,23 @@ nav .nav-cart {
 }
 
 /* Footer */
-footer {
+
+footer{
     background-color: #43291f;
     color: white;
     text-align: center;
     padding: 30px 15px;
 }
 
-footer p {
+footer p{
     font-size: 14px;
     margin: 5px;
     color: #f9e4d8;
 }
 
 /* Detail produk */
-.detail-overlay {
+
+.detail-overlay{
     display: none;
     position: fixed;
     top: 0;
@@ -559,7 +536,7 @@ footer p {
     padding: 20px;
 }
 
-.detail-box {
+.detail-box{
     width: 100%;
     max-width: 430px;
     background-color: white;
@@ -568,25 +545,25 @@ footer p {
     text-align: center;
 }
 
-.detail-box h2 {
+.detail-box h2{
     color: #d64e25;
     margin-bottom: 15px;
 }
 
-#detail-price {
+#detail-price{
     color: #d64e25;
     font-size: 20px;
     font-weight: bold;
     margin-bottom: 15px;
 }
 
-#detail-description {
+#detail-description{
     color: #6d5550;
     font-size: 14px;
     margin-bottom: 25px;
 }
 
-.close-detail {
+.close-detail{
     padding: 11px 30px;
     background-color: #d64e25;
     color: white;
@@ -596,28 +573,30 @@ footer p {
     font-weight: bold;
 }
 
-.close-detail:hover {
+.close-detail:hover{
     background-color: #a93c1d;
 }
 
-
 /* Membuat tombol produk sejajar */
-.product-info {
+
+.product-info{
     display: grid;
     grid-template-columns: 1.4fr 1fr;
     gap: 10px;
 }
 
 /* Nama, deskripsi, dan harga memenuhi lebar kartu */
+
 .product-info h3,
 .product-info p,
-.product-info .price {
+.product-info .price{
     grid-column: 1 / -1;
 }
 
 /* Ukuran kedua tombol */
+
 .product-info .small-btn,
-.product-info .detail-btn {
+.product-info .detail-btn{
     width: 100%;
     min-width: 0;
     min-height: 48px;
@@ -630,7 +609,7 @@ footer p {
 
 /* VALIDASI FORM CHECKOUT */
 
-.error-message {
+.error-message{
     display: block;
     color: #e53935;
     font-size: 13px;
@@ -639,21 +618,22 @@ footer p {
     font-weight: 500;
 }
 
-.error-message:empty {
+.error-message:empty{
     display: none;
 }
 
-.input-error {
+.input-error{
     border: 1px solid #e53935 !important;
     background-color: #fff8f8;
 }
 
-.input-success {
+.input-success{
     border: 1px solid #28a745 !important;
 }
 
 /* PESAN SUKSES CHECKOUT */
-.success-message {
+
+.success-message{
     display: none;
     background-color: #e8f5e9;
     color: #2e7d32;
@@ -666,7 +646,8 @@ footer p {
 }
 
 /* TOMBOL LOGIN NAVBAR */
-nav .nav-login {
+
+nav .nav-login{
     background-color: #d64e25;
     color: white;
     padding: 10px 20px;
@@ -675,12 +656,14 @@ nav .nav-login {
     transition: background-color 0.3s ease;
 }
 
-nav .nav-login:hover {
+nav .nav-login:hover{
     background-color: #a93c1d;
     color: white;
 }
+
 /* TOMBOL RIWAYAT PESANAN */
-nav .nav-history {
+
+nav .nav-history{
     background-color: #d64e25;
     color: white;
     padding: 10px 20px;
@@ -689,37 +672,38 @@ nav .nav-history {
     transition: background-color 0.3s ease;
 }
 
-nav .nav-history:hover {
+nav .nav-history:hover{
     background-color: #a93c1d;
     color: white;
 }
 
 /* PEMBAYARAN ONLINE */
-.payment-online {
+
+.payment-online{
     margin-top: 10px;
     margin-bottom: 15px;
 }
 
-.payment-info {
+.payment-info{
     background: #fff8f1;
     border: 2px solid #e9a16f;
     border-radius: 12px;
     padding: 18px;
 }
 
-.payment-info strong {
+.payment-info strong{
     display: block;
     color: #9b481f;
     font-size: 17px;
     margin-bottom: 8px;
 }
 
-.payment-info p {
+.payment-info p{
     color: #666;
     margin-bottom: 10px;
 }
 
-.payment-info span {
+.payment-info span{
     display: inline-block;
     background: #f5dfcf;
     color: #85401e;
@@ -729,7 +713,8 @@ nav .nav-history:hover {
 }
 
 /* NOTIFIKASI TAMBAH KERANJANG */
-.cart-notification {
+
+.cart-notification{
     position: fixed;
     top: 25px;
     right: 25px;
@@ -750,13 +735,13 @@ nav .nav-history:hover {
     transition: all 0.3s ease;
 }
 
-.cart-notification.show {
+.cart-notification.show{
     opacity: 1;
     visibility: visible;
     transform: translateX(0);
 }
 
-.notification-icon {
+.notification-icon{
     background: #d94b26;
     color: white;
     width: 30px;
@@ -768,28 +753,20 @@ nav .nav-history:hover {
     font-weight: bold;
 }
 
-.cart-notification strong {
+.cart-notification strong{
     color: #9b481f;
     display: block;
 }
 
-.cart-notification p {
+.cart-notification p{
     color: #666;
     margin: 4px 0 0;
     font-size: 14px;
 }
 
-@media (max-width: 600px) {
-    .cart-notification {
-        top: 15px;
-        right: 12px;
-        left: 12px;
-    }
-}
-
-
 /* DESAIN BARU KARTU KERANJANG */
-.cart-card {
+
+.cart-card{
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -803,46 +780,46 @@ nav .nav-history:hover {
     transition: 0.3s ease;
 }
 
-.cart-card:hover {
+.cart-card:hover{
     box-shadow: 0 6px 18px rgba(80, 45, 25, 0.08);
 }
 
-.cart-product-info h3 {
+.cart-product-info h3{
     color: #43291f;
     font-size: 20px;
     margin-bottom: 8px;
 }
 
-.cart-product-info p {
+.cart-product-info p{
     color: #80685d;
     margin: 5px 0;
 }
 
-.cart-product-info .cart-subtotal {
+.cart-product-info .cart-subtotal{
     color: #d64e25;
     font-weight: bold;
     margin-top: 12px;
 }
 
-.cart-controls {
+.cart-controls{
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 12px;
 }
 
-.quantity-control {
+.quantity-control{
     display: flex;
     align-items: center;
     gap: 15px;
 }
 
-.quantity-control strong {
+.quantity-control strong{
     min-width: 20px;
     text-align: center;
 }
 
-.quantity-control .cart-action {
+.quantity-control .cart-action{
     width: 38px;
     height: 38px;
     border-radius: 50%;
@@ -851,12 +828,12 @@ nav .nav-history:hover {
     font-size: 20px;
 }
 
-.quantity-control .cart-action:hover {
+.quantity-control .cart-action:hover{
     background: #d64e25;
     color: white;
 }
 
-.cart-controls .delete-btn {
+.cart-controls .delete-btn{
     background: #fff0ed;
     color: #d64e25;
     padding: 10px 16px;
@@ -864,35 +841,21 @@ nav .nav-history:hover {
     font-size: 13px;
 }
 
-.cart-controls .delete-btn:hover {
+.cart-controls .delete-btn:hover{
     background: #d64e25;
     color: white;
 }
 
-/* Tampilan HP */
-@media (max-width: 600px) {
-    .cart-card {
-        flex-direction: column;
-        align-items: stretch;
-        text-align: center;
-    }
-
-    .cart-controls {
-        flex-direction: row;
-        justify-content: space-between;
-        flex-wrap: wrap;
-    }
-}
-
 /* TAB KATEGORI PRODUK */
-.category-tabs {
+
+.category-tabs{
     display: flex;
     gap: 12px;
     flex-wrap: wrap;
     margin: 20px 0;
 }
 
-.category-tab {
+.category-tab{
     background: white;
     color: #d64e25;
     border: 2px solid #d64e25;
@@ -904,16 +867,16 @@ nav .nav-history:hover {
 }
 
 .category-tab.active,
-.category-tab:hover {
+.category-tab:hover{
     background: #d64e25;
     color: white;
 }
 
-.category-content {
+.category-content{
     display: none;
 }
 
-.category-content.active {
+.category-content.active{
     display: block;
 }
 
@@ -921,7 +884,7 @@ nav .nav-history:hover {
    KATEGORI MENU
 ================================== */
 
-.category-tabs {
+.category-tabs{
     display: flex;
     justify-content: center;
     gap: 15px;
@@ -929,7 +892,7 @@ nav .nav-history:hover {
     margin: 30px 0;
 }
 
-.category-tab {
+.category-tab{
     padding: 12px 24px;
     border: 2px solid #e88b35;
     border-radius: 30px;
@@ -941,17 +904,16 @@ nav .nav-history:hover {
 }
 
 .category-tab:hover,
-.category-tab.active {
+.category-tab.active{
     background: #e88b35;
     color: white;
 }
 
-.category-tab:focus {
+.category-tab:focus{
     outline: none;
 }
 
-/* Kartu produk */
-.product-card {
+.product-card{
     transition: 0.3s ease;
 }
 
@@ -959,12 +921,12 @@ nav .nav-history:hover {
    FOTO PRODUK MAKARONIE
 ================================== */
 
-.product-card {
+.product-card{
     overflow: hidden;
     border-radius: 15px;
 }
 
-.product-image {
+.product-image{
     width: 100%;
     height: 220px;
     object-fit: contain;
@@ -973,22 +935,22 @@ nav .nav-history:hover {
     background: #fffaf3;
 }
 
-.product-info {
+.product-info{
     padding: 18px;
 }
 
-.product-info h3 {
+.product-info h3{
     color: #a95720;
     margin-bottom: 10px;
 }
 
-.product-info p {
+.product-info p{
     line-height: 1.6;
 }
 
 /* Pilihan tambahan daun jeruk */
 
-.addon-option {
+.addon-option{
     display: flex;
     align-items: center;
     gap: 8px;
@@ -997,8 +959,850 @@ nav .nav-history:hover {
     cursor: pointer;
 }
 
-.addon-option input {
+.addon-option input{
     accent-color: #e88b35;
     width: 17px;
     height: 17px;
 }
+
+/* ==================================
+   RINCIAN PEMBAYARAN CHECKOUT
+================================== */
+
+.checkout-summary{
+    margin: 22px 0;
+    padding: 24px;
+    background: linear-gradient(135deg, #fff8f1, #ffead9);
+    border: 1px solid #f2d3bf;
+    border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(80, 45, 25, 0.07);
+}
+
+.checkout-summary h3{
+    color: #43291f;
+    font-size: 19px;
+    margin-bottom: 18px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #edcdb8;
+}
+
+.summary-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    color: #80685d;
+    font-size: 15px;
+}
+
+.summary-row span:last-child{
+    color: #43291f;
+    font-weight: bold;
+    text-align: right;
+}
+
+.summary-total{
+    margin-top: 12px;
+    padding: 17px;
+    background: #d64e25;
+    border-radius: 13px;
+    color: white;
+    font-size: 16px;
+}
+
+.summary-total strong:last-child{
+    font-size: 21px;
+    color: white;
+}
+
+.summary-total strong:first-child{
+    color: white;
+}
+
+/* ==================================
+   CUSTOM TOAST MAKARONIE
+================================== */
+
+.app-toast{
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 99999;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 350px;
+    max-width: calc(100% - 30px);
+
+    padding: 18px;
+
+    background: #fffaf2;
+    color: #4b2e20;
+
+    border: 1px solid #ead8c3;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 30px rgba(75, 46, 32, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(120%);
+
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        visibility 0.35s;
+}
+
+.app-toast.show{
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.toast-icon{
+    width: 48px;
+    height: 48px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: #f3e3d0;
+    border-radius: 14px;
+
+    font-size: 25px;
+}
+
+.toast-content{
+    flex: 1;
+}
+
+.toast-content h4{
+    margin: 0 0 5px;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    color: #6b3e26;
+}
+
+.toast-content p{
+    margin: 0;
+
+    font-size: 13px;
+    line-height: 1.5;
+
+    color: #80634d;
+}
+
+.toast-close{
+    background: transparent;
+    border: none;
+
+    color: #a18870;
+    font-size: 22px;
+
+    cursor: pointer;
+    align-self: flex-start;
+}
+
+.toast-close:hover{
+    color: #6b3e26;
+}
+
+/* Responsive HP */
+
+/* =================================
+   MODAL LOGIN & REGISTER MAKARONIÉ
+================================= */
+
+.auth-overlay{
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+
+    background: rgba(45, 29, 28, 0.45);
+    backdrop-filter: blur(7px);
+    -webkit-backdrop-filter: blur(7px);
+
+    align-items: center;
+    justify-content: center;
+
+    padding: 20px;
+}
+
+.auth-box{
+    position: relative;
+    width: 100%;
+    max-width: 430px;
+
+    background: #fffaf5;
+    padding: 38px 35px;
+
+    border-radius: 22px;
+    box-shadow: 0 15px 50px rgba(0,0,0,0.18);
+
+    animation: authShow 0.3s ease;
+}
+
+@keyframes authShow{
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.auth-close{
+    position: absolute;
+    top: 12px;
+    right: 18px;
+
+    background: none;
+    border: none;
+
+    font-size: 28px;
+    color: #8b7569;
+    cursor: pointer;
+}
+
+.auth-logo{
+    text-align: center;
+    color: #d64e25;
+    font-size: 29px;
+    margin-bottom: 18px;
+}
+
+.auth-box h3{
+    text-align: center;
+    color: #43291f;
+    font-size: 23px;
+}
+
+.auth-subtitle{
+    text-align: center;
+    color: #96796c;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.auth-box label{
+    display: block;
+    margin: 13px 0 6px;
+    color: #43291f;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.auth-box input{
+    width: 100%;
+    padding: 13px 15px;
+
+    border: 1px solid #ead8cc;
+    border-radius: 10px;
+
+    background: white;
+    font-size: 14px;
+    outline: none;
+}
+
+.auth-box input:focus{
+    border-color: #d64e25;
+    box-shadow: 0 0 0 3px rgba(214,78,37,0.10);
+}
+
+.auth-password{
+    display: flex;
+    align-items: center;
+    position: relative;
+}
+
+.auth-password input{
+    padding-right: 65px;
+}
+
+.auth-password button{
+    position: absolute;
+    right: 12px;
+
+    border: none;
+    background: none;
+    color: #d64e25;
+
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.auth-forgot{
+    display: block;
+    text-align: right;
+    margin-top: 10px;
+
+    color: #d64e25;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.auth-submit{
+    width: 100%;
+    padding: 14px;
+
+    margin-top: 22px;
+
+    border: none;
+    border-radius: 30px;
+
+    background: #d64e25;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.auth-submit:hover{
+    background: #a93c1d;
+}
+
+.auth-switch{
+    text-align: center;
+    margin-top: 20px;
+    font-size: 14px;
+    color: #80685d;
+}
+
+.auth-switch a{
+    color: #d64e25;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* NOTIFIKASI SELALU TAMPIL DI DEPAN MODAL */
+
+#app-toast{
+    position: fixed !important;
+    z-index: 999999 !important;
+}
+
+/* SIDEBAR MAKARONIE */
+
+:root{
+    --sidebar-primary: #D94D27;
+    --sidebar-secondary: #E99A3C;
+    --sidebar-background: #F5E9DC;
+}
+
+.sidebar{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--sidebar-background);
+    padding: 20px 15px;
+    z-index: 1000;
+    transition: width 0.3s ease;
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+
+.sidebar-header{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.sidebar .logo{
+    color: var(--sidebar-primary);
+    font-size: 25px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+.sidebar-toggle{
+    border: none;
+    background: var(--sidebar-primary);
+    color: white;
+    font-size: 20px;
+    padding: 8px 11px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.sidebar-nav{
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-link{
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    width: 100%;
+    padding: 13px 12px;
+    border: none;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #43291f;
+    background: transparent;
+    font-size: 15px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: 0.2s;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active{
+    background: var(--sidebar-primary);
+    color: white;
+}
+
+.sidebar-icon{
+    min-width: 25px;
+    text-align: center;
+    font-size: 21px;
+}
+
+.logout-form{
+    width: 100%;
+}
+
+/* SIDEBAR MENGECIL */
+
+.sidebar.collapsed{
+    width: 85px;
+}
+
+.sidebar.collapsed .logo,
+.sidebar.collapsed .sidebar-text{
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-header{
+    justify-content: center;
+}
+
+.sidebar.collapsed .sidebar-link{
+    justify-content: center;
+    padding: 13px 5px;
+}
+
+.sidebar.collapsed .sidebar-toggle{
+    font-size: 18px;
+}
+
+/* RESPONSIVE */
+
+/* PERBAIKAN SUSUNAN SIDEBAR */
+
+header.sidebar{
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 260px;
+    height: 100vh;
+    padding: 20px 15px;
+}
+
+.sidebar-header{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 35px;
+}
+
+.sidebar-nav{
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+}
+
+.sidebar-link{
+    justify-content: flex-start;
+}
+
+.sidebar.collapsed .sidebar-link{
+    justify-content: center;
+}
+
+/* WARNA SIDEBAR MAKARONIE */
+
+header.sidebar{
+    background-color: #E99A3C;
+    box-shadow: 4px 0 15px rgba(67, 41, 31, 0.12);
+}
+
+/* LOGO */
+
+.sidebar .logo{
+    color: #FFFFFF;
+}
+
+/* TOMBOL TOGGLE */
+
+.sidebar-toggle{
+    background-color: #F5E9DC;
+    color: #f7ca93;
+}
+
+/* MENU SIDEBAR */
+
+.sidebar-link{
+    color: #FFFFFF;
+}
+
+/* IKON MENU */
+
+.sidebar-icon{
+    color: #FFFFFF;
+}
+
+/* EFEK SAAT MENU DISOROT */
+
+.sidebar-link:hover,
+.sidebar-link.active{
+    background-color: #D94D27;
+    color: #43291F;
+}
+
+.sidebar-link:hover .sidebar-icon,
+.sidebar-link.active .sidebar-icon{
+    color: #43291F;
+}
+
+/* FORM LOGOUT */
+
+.logout-form button{
+    color: #FFFFFF;
+}
+
+header.sidebar{
+    background-color: #F0DCC8;
+    box-shadow: 4px 0 15px rgba(67, 41, 31, 0.12);
+}
+
+.sidebar .logo{
+    color: #D94D27;
+    font-weight: bold;
+}
+
+.sidebar-toggle{
+    background-color: #D94D27;
+    color: #FFFFFF;
+}
+
+/* MENU NORMAL */
+
+.sidebar-link{
+    color: #43291F;
+    background-color: transparent;
+}
+
+.sidebar-icon{
+    color: #43291F;
+}
+
+/* MENU YANG DIPILIH */
+
+.sidebar-link.active{
+    background-color: #D94D27;
+    color: #FFFFFF;
+}
+
+.sidebar-link.active .sidebar-icon{
+    color: #FFFFFF;
+}
+
+/* HOVER */
+
+.sidebar-link:hover{
+    background-color: #E99A3C;
+    color: #43291F;
+}
+
+.sidebar-link:hover .sidebar-icon{
+    color: #43291F;
+}
+
+/* MEMPERTEGAS BATAS SIDEBAR */
+
+header.sidebar{
+    background-color: #EED7BF;
+    border-right: 2px solid #D8B89A;
+    box-shadow: 3px 0 12px rgba(67, 41, 31, 0.08);
+}
+
+/* KONTEN UTAMA MENGIKUTI SIDEBAR */
+
+.page-content{
+    margin-left: 260px;
+    width: calc(100% - 260px);
+    min-height: 100vh;
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+/* SAAT SIDEBAR MENGECIL */
+
+.sidebar.collapsed ~ .page-content{
+    margin-left: 85px;
+    width: calc(100% - 85px);
+}
+/* ==================================
+   NOTIFIKASI PEMBAYARAN
+================================== */
+
+.payment-notification{
+    position: fixed;
+    top: 25px;
+    right: 25px;
+    z-index: 9999999;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    width: 350px;
+    max-width: calc(100% - 30px);
+
+    padding: 18px;
+
+    background: #fffaf2;
+    border: 1px solid #ead8c3;
+    border-left: 5px solid #d64e25;
+    border-radius: 18px;
+
+    box-shadow: 0 8px 30px rgba(75, 46, 32, 0.15);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(120%);
+
+    transition: all 0.35s ease;
+}
+
+.payment-notification.show{
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+.payment-notification .notification-icon{
+    flex-shrink: 0;
+    background: #d64e25;
+    color: white;
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+}
+
+.payment-notification h4{
+    color: #6b3e26;
+    margin-bottom: 5px;
+}
+
+.payment-notification p{
+    color: #80634d;
+    font-size: 13px;
+    margin: 0;
+}
+
+.payment-notification.success{
+    border-left-color: #28a745;
+}
+
+.payment-notification.success .notification-icon{
+    background: #28a745;
+}
+
+.payment-notification.error{
+    border-left-color: #dc3545;
+}
+
+.payment-notification.error .notification-icon{
+    background: #dc3545;
+}
+
+/* ==================================
+   POPUP PEMBAYARAN MAKARONIÉ
+================================== */
+
+.payment-method-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(40, 25, 15, 0.55);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    z-index: 9999;
+}
+
+.payment-method-box {
+    position: relative;
+    background: #fffaf4;
+    width: 100%;
+    max-width: 430px;
+    padding: 32px 25px;
+    border-radius: 22px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+    animation: paymentPopup 0.25s ease;
+}
+
+@keyframes paymentPopup {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.payment-close {
+    position: absolute;
+    top: 13px;
+    right: 17px;
+    border: none;
+    background: none;
+    font-size: 29px;
+    color: #80685c;
+    cursor: pointer;
+}
+
+.payment-logo {
+    color: #c94f28;
+    font-size: 25px;
+    font-weight: 800;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.payment-method-box h3 {
+    color: #42291f;
+    text-align: center;
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.payment-subtitle {
+    color: #80685c;
+    text-align: center;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.payment-method-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+.payment-method-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 62px;
+    padding: 15px 19px;
+    background: #ffffff;
+    border: 1px solid #f0e1d5;
+    border-radius: 13px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.payment-method-option:hover {
+    border-color: #c94f28;
+    background: #fff3e9;
+    transform: translateY(-2px);
+}
+
+.payment-method-option strong {
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: 0.3px;
+}
+
+.pay-gopay {
+    color: #008fe5;
+}
+
+.pay-dana {
+    color: #108ee9;
+}
+
+.pay-ovo {
+    color: #4c2b86;
+}
+
+.pay-qris {
+    color: #333333;
+    letter-spacing: 1.5px !important;
+}
+
+.pay-bank {
+    color: #42291f;
+}
+
+.payment-arrow {
+    font-size: 25px;
+    color: #b8a69a;
+    font-weight: 400;
+}
+
+.payment-note {
+    text-align: center;
+    color: #80685c;
+    font-size: 12px;
+    margin: 20px 0 14px;
+}
+
+.payment-other-button {
+    width: 100%;
+    padding: 13px;
+    background: #c94f28;
+    color: #ffffff;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.payment-other-button:hover {
+    background: #a93c1c;
+}
+
+@media (max-width: 480px) {
+    .payment-method-box {
+        padding: 29px 18px;
+    }
+
+    .payment-method-option {
+        min-height: 57px;
+        padding: 13px 15px;
+    }
+}
+

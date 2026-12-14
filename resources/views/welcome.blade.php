@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -11,43 +10,80 @@
 </head>
 
 <body data-authenticated="{{ auth()->check() ? 'true' : 'false' }}">
+    
+<header class="sidebar" id="sidebar">
 
-<header>
-    <div class="logo">Makaronié!!</div>
+    <div class="sidebar-header">
+        <div class="logo">Makaronie!!</div>
 
-    <nav>
-        <a href="#home">Dashboard</a>
-        <a href="#menu">Menu</a>
-        <a href="#tentang">Tentang Kami</a>
+        <button type="button"
+                class="sidebar-toggle"
+                id="sidebarToggle"
+                aria-label="Tutup sidebar"
+                aria-expanded="true">
+            ☰
+        </button>
+    </div>
+
+    <nav class="sidebar-nav">
+
+        <a href="#home" class="sidebar-link">
+            <span class="sidebar-icon">⌂</span>
+            <span class="sidebar-text">Dashboard</span>
+        </a>
+
+        <a href="#menu" class="sidebar-link">
+            <span class="sidebar-icon">☷</span>
+            <span class="sidebar-text">Menu</span>
+        </a>
+
+        <a href="#tentang" class="sidebar-link">
+            <span class="sidebar-icon">ⓘ</span>
+            <span class="sidebar-text">Tentang Kami</span>
+        </a>
 
         @auth
+
             @if (auth()->user()->role === 'admin')
-                <a href="{{ route('admin.dashboard') }}" class="nav-history">
-                    Dashboard Admin
+                <a href="{{ route('admin.dashboard') }}" class="sidebar-link">
+                    <span class="sidebar-icon">▦</span>
+                    <span class="sidebar-text">Dashboard Admin</span>
                 </a>
             @else
-                <a href="{{ route('orders.index') }}" class="nav-history">
-                    Riwayat Pesanan
+                <a href="{{ route('orders.index') }}" class="sidebar-link">
+                    <span class="sidebar-icon">▤</span>
+                    <span class="sidebar-text">Riwayat Pesanan</span>
                 </a>
             @endif
 
-            <form action="{{ route('logout') }}" method="POST" style="display:inline;">
+            <form action="{{ route('logout') }}" method="POST" class="logout-form">
                 @csrf
-                <button type="submit" style="background:none; border:none; color:inherit; cursor:pointer; font:inherit;">
-                    Logout
+                <button type="submit" class="sidebar-link">
+                    <span class="sidebar-icon">↪</span>
+                    <span class="sidebar-text">Logout</span>
                 </button>
             </form>
-        @else
-            <a href="{{ route('login') }}" class="nav-login">
-                Login
-            </a>
-        @endauth
 
-        <a href="#keranjang" class="nav-cart">
-            🛒 Keranjang (<span id="cart-count">0</span>)
+       @else
+
+    <a href="#" class="sidebar-link nav-login">
+        <span class="sidebar-icon">♙</span>
+        <span class="sidebar-text">Login</span>
+    </a>
+
+    @endauth
+
+        <a href="#keranjang" class="sidebar-link">
+            <span class="sidebar-icon">🛒</span>
+            <span class="sidebar-text">
+                Keranjang (<span id="cart-count">0</span>)
+            </span>
         </a>
+
     </nav>
 </header>
+
+<main class="page-content">
 
 <!-- HERO -->
 <section class="hero" id="home">
@@ -280,6 +316,57 @@
 
             <small id="error-hp" class="error-message"></small>
 
+<label>Provinsi</label>
+<select id="provinsi-pelanggan" required>
+    <option value="">Pilih Provinsi</option>
+</select>
+<small id="error-provinsi" class="error-message"></small>
+
+<label>Kota / Kabupaten</label>
+<select id="kota-pelanggan" required disabled>
+    <option value="">Pilih Kota / Kabupaten</option>
+</select>
+<small id="error-kota" class="error-message"></small>
+
+<label>Kode Pos (Opsional)</label>
+<input
+    type="text"
+    id="kode-pos-pelanggan"
+    placeholder="Masukkan kode pos (opsional)"
+    maxlength="10"
+>
+<small id="error-kode-pos" class="error-message"></small>
+
+<label>Pilih Kurir Pengiriman</label>
+<select id="kurir-pelanggan" required>
+    <option value="">Pilih kurir</option>
+</select>
+<small id="error-kurir" class="error-message"></small>
+
+
+<div id="info-ongkir"></div>
+
+<div class="checkout-summary">
+    <h3>Rincian Pembayaran</h3>
+
+    <div class="summary-row">
+        <span>Subtotal Belanja</span>
+        <span id="checkout-subtotal">Rp0</span>
+    </div>
+
+    <div class="summary-row">
+        <span>Ongkos Kirim</span>
+        <span id="checkout-ongkir">Rp0</span>
+    </div>
+
+    <div class="summary-row summary-total">
+        <strong>Total Pembayaran</strong>
+        <strong id="checkout-total">Rp0</strong>
+    </div>
+</div>
+
+
+
             <label>Alamat Lengkap</label>
 
             <textarea
@@ -318,8 +405,9 @@
 
             <small id="error-pembayaran" class="error-message"></small>
 
-            <button
+                       <button
                 type="button"
+                id="buat-pesanan-btn"
                 class="btn"
                 onclick="placeOrder()"
             >
@@ -333,6 +421,73 @@
     <div id="pesan-sukses" class="success-message"></div>
 
 </section>
+
+<!-- POPUP PILIHAN PEMBAYARAN MAKARONIÉ -->
+<div id="payment-method-modal" class="payment-method-overlay">
+
+    <div class="payment-method-box">
+
+        <button type="button"
+                class="payment-close"
+                onclick="closePaymentModal()">
+            &times;
+        </button>
+
+        <h2 class="payment-logo">Makaronié!!</h2>
+
+        <h3>Pilih Pembayaran</h3>
+
+        <p class="payment-subtitle">
+            Pilih metode pembayaran yang paling nyaman untukmu.
+        </p>
+
+        <div class="payment-method-list">
+
+            <button type="button" class="payment-method-option"
+                    onclick="selectPaymentMethod('gopay')">
+                <strong class="pay-gopay">GoPay</strong>
+                <span class="payment-arrow">›</span>
+            </button>
+
+            <button type="button" class="payment-method-option"
+                    onclick="selectPaymentMethod('dana')">
+                <strong class="pay-dana">DANA</strong>
+                <span class="payment-arrow">›</span>
+            </button>
+
+            <button type="button" class="payment-method-option"
+                    onclick="selectPaymentMethod('ovo')">
+                <strong class="pay-ovo">OVO</strong>
+                <span class="payment-arrow">›</span>
+            </button>
+
+            <button type="button" class="payment-method-option"
+                    onclick="selectPaymentMethod('qris')">
+                <strong class="pay-qris">QRIS</strong>
+                <span class="payment-arrow">›</span>
+            </button>
+
+            <button type="button" class="payment-method-option"
+                    onclick="selectPaymentMethod('bank')">
+                <strong class="pay-bank">Kartu & Transfer Bank</strong>
+                <span class="payment-arrow">›</span>
+            </button>
+
+        </div>
+
+        <p class="payment-note">
+            Pembayaran diproses dengan aman melalui Midtrans.
+        </p>
+
+        <button type="button"
+                class="payment-other-button"
+                onclick="selectPaymentMethod('all')">
+            Lihat Metode Pembayaran Lain
+        </button>
+
+    </div>
+
+</div>
 
 <!-- TENTANG KAMI -->
 <section class="section about" id="tentang">
@@ -356,6 +511,8 @@
     <p>Camilan Lezat, Teman Setiap Saat ❤️</p>
 
 </footer>
+
+</main>
 
 <!-- POPUP DETAIL PRODUK -->
 <div class="detail-overlay" id="detail-popup">
@@ -390,6 +547,153 @@
     </div>
 
 </div>
+
+<!-- Custom Toast Notification Makaronié -->
+<div id="app-toast" class="app-toast" role="alert" aria-live="polite">
+    <div class="toast-icon">🍝</div>
+
+    <div class="toast-content">
+        <h4 id="toast-title">Yuk, login dulu!</h4>
+        <p id="toast-message">
+            Login ke akun Makaronié untuk menambahkan produk ke keranjang.
+        </p>
+    </div>
+
+    <button class="toast-close" onclick="hideToast()">
+        &times;
+    </button>
+</div>
+
+<!-- MODAL LOGIN DAN REGISTER MAKARONIÉ -->
+<div id="auth-modal" class="auth-overlay">
+
+    <div class="auth-box">
+
+        <button type="button"
+                class="auth-close"
+                onclick="closeAuthModal()">
+            &times;
+        </button>
+
+        <h2 class="auth-logo">Makaronié!!</h2>
+
+        <!-- LOGIN -->
+        <div id="login-panel">
+            <h3>Masuk</h3>
+            <p class="auth-subtitle">
+                Camilan lezat, teman setiap saat ❤️
+            </p>
+
+            <label>Email</label>
+            <input type="email"
+                   id="login-email"
+                   placeholder="nama@email.com">
+
+            <label>Password</label>
+            <div class="auth-password">
+                <input type="password"
+                       id="login-password"
+                       placeholder="Minimal 8 karakter">
+                <button type="button"
+                        onclick="toggleAuthPassword('login-password')">
+                    Lihat
+                </button>
+            </div>
+
+            <a href="{{ route('password.request') }}"
+               class="auth-forgot">
+                Lupa password?
+            </a>
+
+            <button type="button" class="auth-submit">
+                Masuk
+            </button>
+
+            <p class="auth-switch">
+                Belum punya akun?
+                <a href="#" onclick="showRegister(); return false;">
+                    Daftar
+                </a>
+            </p>
+        </div>
+
+
+<!-- REGISTER -->
+<div id="register-panel" style="display:none;">
+    <h3>Daftar Akun</h3>
+
+    <p class="auth-subtitle">
+        Camilan lezat, teman setiap saat ❤️
+    </p>
+
+    <label>Nama lengkap</label>
+    <input
+        type="text"
+        id="register-name"
+        placeholder="Masukkan nama lengkap"
+    >
+
+    <label>Nomor HP</label>
+    <input
+        type="tel"
+        id="register-phone"
+        placeholder="08xxxxxxxxxx"
+    >
+
+    <label>Email</label>
+    <input
+        type="email"
+        id="register-email"
+        placeholder="nama@email.com"
+    >
+
+    <label>Password</label>
+    <div class="auth-password">
+        <input
+            type="password"
+            id="register-password"
+            placeholder="Minimal 8 karakter"
+        >
+        <button
+            type="button"
+            onclick="toggleAuthPassword('register-password')"
+        >
+            Lihat
+        </button>
+    </div>
+
+    <label>Konfirmasi Password</label>
+    <div class="auth-password">
+        <input
+            type="password"
+            id="register-password-confirmation"
+            placeholder="Ulangi password"
+        >
+        <button
+            type="button"
+            onclick="toggleAuthPassword('register-password-confirmation')"
+        >
+            Lihat
+        </button>
+    </div>
+
+    <button type="button" class="auth-submit">
+        Daftar
+    </button>
+
+    <p class="auth-switch">
+        Sudah punya akun?
+        <a href="#" onclick="showLogin(); return false;">
+            Masuk
+        </a>
+    </p>
+</div>
+
+<!-- MIDTRANS SNAP -->
+<script
+    src="https://app.sandbox.midtrans.com/snap/snap.js"
+    data-client-key="{{ config('midtrans.client_key') }}">
+</script>
 
 <!-- JAVASCRIPT -->
 <script src="{{ asset('js/app.js') }}"></script>

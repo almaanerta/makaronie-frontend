@@ -5,6 +5,8 @@ use App\Models\Order;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Http;
+
 
 class OrderController extends Controller
 {
@@ -37,13 +39,19 @@ class OrderController extends Controller
         ], 201);
     }
 
-    public function index()
-    {
-        $orders = Order::where('user_id', Auth::id())
-            ->latest()
-            ->get();
+   public function index(Request $request)
+{
+    $token = session('makaronie_api_token');
 
-        return view('orders.index', compact('orders'));
+    $response = Http::withToken($token)
+        ->get(config('services.makaronie_api.url') . '/orders');
+
+    if (! $response->successful()) {
+        return back()->with('error', 'Gagal mengambil riwayat pesanan.');
     }
 
+    $orders = $response->json('data') ?? [];
+
+    return view('orders.index', compact('orders'));
+}
 }
